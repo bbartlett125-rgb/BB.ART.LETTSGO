@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BB.ART.LETTSGO - Gallery & Images</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1><i class="fas fa-palette"></i> BB.ART.LETTSGO</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#gallery" class="nav-link active" data-page="gallery">Gallery</a></li>
+                <li><a href="#ai-design" class="nav-link" data-page="ai-design">AI Design</a></li>
+                <li><a href="#upload" class="nav-link" data-page="upload">Upload</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Gallery Page -->
+        <section id="gallery" class="page active">
+            <div class="page-header">
+                <h2>Image Gallery</h2>
+                <p>Browse your creative collection</p>
+            </div>
+            
+            <div class="gallery-controls">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search images...">
+                </div>
+                <div class="filter-controls">
+                    <select id="sort-select">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="name">Name A-Z</option>
+                        <option value="size">File Size</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="gallery-grid" class="gallery-grid">
+                <!-- Images will be dynamically loaded here -->
+            </div>
+
+            <div id="empty-gallery" class="empty-state" style="display: none;">
+                <i class="fas fa-images"></i>
+                <h3>No Images Yet</h3>
+                <p>Start by uploading some images to your gallery</p>
+                <button class="btn-primary" onclick="showPage('upload')">Upload Images</button>
+            </div>
+        </section>
+
+        <!-- Upload Page -->
+        <section id="upload" class="page">
+            <div class="page-header">
+                <h2>Upload Images</h2>
+                <p>Add new images to your gallery</p>
+            </div>
+
+            <div class="upload-container">
+                <div class="upload-zone" id="upload-zone">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Drag & Drop Images Here</h3>
+                    <p>or <button class="btn-link" onclick="document.getElementById('file-input').click()">browse files</button></p>
+                    <input type="file" id="file-input" multiple accept="image/*" style="display: none;">
+                </div>
+
+                <div id="upload-preview" class="upload-preview" style="display: none;">
+                    <!-- Preview images will appear here -->
+                </div>
+
+                <div class="upload-actions" style="display: none;" id="upload-actions">
+                    <button class="btn-primary" id="upload-btn">Upload Images</button>
+                    <button class="btn-secondary" id="clear-btn">Clear All</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Design Page -->
+        <section id="ai-design" class="page">
+            <div class="page-header">
+                <h2>AI Image & Video Design</h2>
+                <p>Create and enhance images with AI tools</p>
+            </div>
+
+            <div class="ai-tools">
+                <div class="tool-card">
+                    <i class="fas fa-magic"></i>
+                    <h3>Image Enhancement</h3>
+                    <p>Enhance your images with AI-powered filters and effects</p>
+                    <button class="btn-primary" disabled>Coming Soon</button>
+                </div>
+
+                <div class="tool-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Image Generation</h3>
+                    <p>Generate unique images using AI prompts</p>
+                    <button class="btn-primary" disabled>Coming Soon</button>
+                </div>
+
+                <div class="tool-card">
+                    <i class="fas fa-video"></i>
+                    <h3>Video Creation</h3>
+                    <p>Transform images into dynamic videos</p>
+                    <button class="btn-primary" disabled>Coming Soon</button>
+                </div>
+
+                <div class="tool-card">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Style Transfer</h3>
+                    <p>Apply artistic styles to your images</p>
+                    <button class="btn-primary" disabled>Coming Soon</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img id="modal-image" src="" alt="">
+            <div class="modal-info">
+                <h3 id="modal-title"></h3>
+                <div class="modal-actions">
+                    <button class="btn-primary" id="download-btn">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                    <button class="btn-danger" id="delete-btn">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
