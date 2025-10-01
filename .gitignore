@@ -1,0 +1,26 @@
+# Test files
+test-image.jpg
+
+# Temporary files
+*.tmp
+*.temp
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Node modules (if added later)
+node_modules/
+
+# Build artifacts
+dist/
+build/
